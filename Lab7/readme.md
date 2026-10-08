@@ -24,7 +24,7 @@
    d. select variant as javascript from arrow key
    
    f. selct install and start the frontend
-## components
+## Components
 1. simple js functions return html directory
 2. it must starts with capital letter
 3. it should be treated as html tag
@@ -53,3 +53,9 @@ const qtyStyle = {
   then apply with style attribute and pass the object
   
 3. inline - in this method we use 2 curly bracket with style attribute. All the CSS property must be sinlge word. for ex: text-align becomes textAlign(camel case)
+
+rafce - arrow
+rfce - function
+
+
+=> bydefault button in html is submit button 

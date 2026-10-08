@@ -1,9 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
 
 :root {
   color: #202c2a;
   background: #f4efe7;
-  font-family: 'DM Sans', sans-serif;
+  font-family: "DM Sans", sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -20,9 +20,17 @@ body {
   background:
     linear-gradient(rgba(32, 44, 42, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(32, 44, 42, 0.035) 1px, transparent 1px),
-    radial-gradient(circle at 8% 8%, rgba(220, 132, 78, 0.2), transparent 23rem),
+    radial-gradient(
+      circle at 8% 8%,
+      rgba(220, 132, 78, 0.2),
+      transparent 23rem
+    ),
     #f4efe7;
-  background-size: 38px 38px, 38px 38px, auto, auto;
+  background-size:
+    38px 38px,
+    38px 38px,
+    auto,
+    auto;
 }
 
 #root {
@@ -35,7 +43,7 @@ body {
   max-width: 760px;
   margin-bottom: 52px;
   color: #173f3a;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(3.3rem, 8vw, 7rem);
   font-weight: 700;
   letter-spacing: -0.065em;
@@ -49,7 +57,7 @@ body {
   margin-top: 28px;
   border-radius: 99px;
   background: #d8794b;
-  content: '';
+  content: "";
 }
 
 .container {
@@ -71,10 +79,38 @@ body {
   border-radius: 12px;
   background: rgba(255, 252, 246, 0.88);
   box-shadow: 0 16px 35px rgba(58, 44, 30, 0.08);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.pen {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 0 26px;
+  align-items: center;
+  min-height: 330px;
+  padding: 25px;
+  overflow: hidden;
+  border: 1px solid rgba(23, 63, 58, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 252, 246, 0.88);
+  box-shadow: 0 16px 35px rgba(58, 44, 30, 0.08);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 .book:hover {
+  border-color: rgba(193, 95, 57, 0.45);
+  box-shadow: 0 24px 48px rgba(58, 44, 30, 0.15);
+  transform: translateY(-5px);
+}
+
+.pen:hover {
   border-color: rgba(193, 95, 57, 0.45);
   box-shadow: 0 24px 48px rgba(58, 44, 30, 0.15);
   transform: translateY(-5px);
@@ -86,12 +122,40 @@ body {
   height: 248px;
   border-radius: 4px;
   object-fit: cover;
-  box-shadow: 9px 10px 0 #e1cfbb, 14px 18px 25px rgba(55, 43, 32, 0.18);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  box-shadow:
+    9px 10px 0 #e1cfbb,
+    14px 18px 25px rgba(55, 43, 32, 0.18);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pen img {
+  grid-row: 1 / -1;
+  width: 170px;
+  height: 248px;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow:
+    9px 10px 0 #e1cfbb,
+    14px 18px 25px rgba(55, 43, 32, 0.18);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .book:hover img {
-  box-shadow: 11px 12px 0 #d5bda1, 18px 24px 32px rgba(55, 43, 32, 0.2);
+  box-shadow:
+    11px 12px 0 #d5bda1,
+    18px 24px 32px rgba(55, 43, 32, 0.2);
+  transform: translateY(-5px) rotate(-1.5deg);
+}
+
+.pen:hover img {
+  box-shadow:
+    11px 12px 0 #d5bda1,
+    18px 24px 32px rgba(55, 43, 32, 0.2);
   transform: translateY(-5px) rotate(-1.5deg);
 }
 
@@ -99,9 +163,24 @@ body {
   align-self: end;
   margin-bottom: 18px;
   color: #173f3a;
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: "Playfair Display", Georgia, serif;
   font-size: clamp(1.35rem, 2vw, 1.85rem);
   line-height: 1.05;
+}
+
+.pen h3 {
+  align-self: end;
+  margin-bottom: 12px;
+  color: #173f3a;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.6rem;
+  overflow-wrap: anywhere;
+}
+
+.pen h4 {
+  align-self: start;
+  color: #c15f39;
+  font-size: 1.15rem;
 }
 
 .book h2 {
@@ -131,7 +210,8 @@ body {
   color: #a16a22 !important;
 }
 
-.book button {
+.book button,
+.pen button {
   justify-self: start;
   margin-top: 12px;
   padding: 11px 19px;
@@ -144,15 +224,19 @@ body {
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  transition: background 180ms ease, transform 180ms ease;
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
 }
 
-.book button:hover {
+.book button:hover,
+.pen button:hover {
   background: #c15f39;
   transform: translateY(-2px);
 }
 
-.book button:focus-visible {
+.book button:focus-visible,
+.pen button:focus-visible {
   outline: 3px solid rgba(216, 121, 75, 0.45);
   outline-offset: 3px;
 }
@@ -179,14 +263,16 @@ body {
     font-size: clamp(3rem, 17vw, 4.5rem);
   }
 
-  .book {
+  .book,
+  .pen {
     grid-template-columns: 112px minmax(0, 1fr);
     gap: 0 17px;
     min-height: 252px;
     padding: 17px;
   }
 
-  .book img {
+  .book img,
+  .pen img {
     width: 112px;
     height: 175px;
   }
@@ -194,6 +280,10 @@ body {
   .book h1 {
     margin-bottom: 12px;
     font-size: 1.25rem;
+  }
+
+  .pen h3 {
+    font-size: 1.3rem;
   }
 
   .book h2 {
@@ -207,7 +297,8 @@ body {
     font-size: 0.74rem;
   }
 
-  .book button {
+  .book button,
+  .pen button {
     margin-top: 8px;
     padding: 9px 13px;
     font-size: 0.75rem;

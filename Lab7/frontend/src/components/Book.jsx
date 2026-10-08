@@ -1,12 +1,12 @@
-function Book(props){
-    const {bname,price,quantity,rating,picurl} = props.book;
-    const qtyStyle = {
+export default function Book(props){
+  const {bname,price,quantity,rating,picurl} = props.book;
+  const qtyStyle = {
     fontSize:"1rem",
     color:"blue",
     textAlign:"center",
     backgroundColor:"Yellow",
     padding:"10px"
-    }
+  }
     return (
     <div className="book">
     <img src={picurl} alt={bname} />
@@ -16,7 +16,5 @@ function Book(props){
     <h4 style={{color:'red'}}>rating : {rating} </h4>
     <button>Buy Now</button>
     </div>
-    );
+  );
 }
-
-export default Book;

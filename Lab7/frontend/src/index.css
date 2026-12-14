@@ -1,315 +1,412 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
-
-:root {
-  color: #202c2a;
-  background: #f4efe7;
-  font-family: "DM Sans", sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  color: #ffffff;
+
   background:
-    linear-gradient(rgba(32, 44, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(32, 44, 42, 0.035) 1px, transparent 1px),
     radial-gradient(
-      circle at 8% 8%,
-      rgba(220, 132, 78, 0.2),
-      transparent 23rem
+      circle at 10% 10%,
+      rgba(99, 102, 241, 0.18),
+      transparent 30%
     ),
-    #f4efe7;
-  background-size:
-    38px 38px,
-    38px 38px,
-    auto,
-    auto;
+    radial-gradient(
+      circle at 90% 90%,
+      rgba(168, 85, 247, 0.18),
+      transparent 30%
+    ),
+    #09090f;
 }
 
-#root {
-  width: min(1180px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 76px 0 100px;
+
+/* ================================
+   PAGE TITLE
+================================ */
+
+.page-title {
+  text-align: center;
+  padding: 55px 20px 10px;
+
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #a78bfa,
+    #c084fc
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
-#root > h1 {
-  max-width: 760px;
-  margin-bottom: 52px;
-  color: #173f3a;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(3.3rem, 8vw, 7rem);
-  font-weight: 700;
-  letter-spacing: -0.065em;
-  line-height: 0.88;
-}
 
-#root > h1::after {
-  display: block;
-  width: 92px;
-  height: 6px;
-  margin-top: 28px;
-  border-radius: 99px;
-  background: #d8794b;
-  content: "";
-}
+/* ================================
+   BOOK GRID
+================================ */
 
 .container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 45px 0 70px;
+
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 26px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(240px, 1fr)
+  );
+
+  gap: 28px;
 }
 
-.book {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  grid-template-rows: auto auto auto auto auto;
-  gap: 0 26px;
-  align-items: center;
-  min-height: 330px;
-  padding: 25px;
+
+/* ================================
+   BOOK CARD
+================================ */
+
+.container > div {
+  position: relative;
   overflow: hidden;
-  border: 1px solid rgba(23, 63, 58, 0.14);
-  border-radius: 12px;
-  background: rgba(255, 252, 246, 0.88);
-  box-shadow: 0 16px 35px rgba(58, 44, 30, 0.08);
+
+  padding: 22px;
+
+  border-radius: 22px;
+
+  background: rgba(255, 255, 255, 0.065);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
   transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.pen {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  grid-template-rows: auto auto auto;
-  gap: 0 26px;
-  align-items: center;
-  min-height: 330px;
-  padding: 25px;
-  overflow: hidden;
-  border: 1px solid rgba(23, 63, 58, 0.14);
-  border-radius: 12px;
-  background: rgba(255, 252, 246, 0.88);
-  box-shadow: 0 16px 35px rgba(58, 44, 30, 0.08);
-  transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
+
+/* Glowing corner */
+
+.container > div::before {
+  content: "";
+
+  position: absolute;
+
+  width: 140px;
+  height: 140px;
+
+  top: -75px;
+  right: -75px;
+
+  border-radius: 50%;
+
+  background: #7c3aed;
+
+  filter: blur(45px);
+
+  opacity: 0.3;
+
+  transition: 0.4s ease;
 }
 
-.book:hover {
-  border-color: rgba(193, 95, 57, 0.45);
-  box-shadow: 0 24px 48px rgba(58, 44, 30, 0.15);
-  transform: translateY(-5px);
+
+/* ================================
+   CARD HOVER
+================================ */
+
+.container > div:hover {
+  transform: translateY(-12px) scale(1.02);
+
+  border-color: rgba(139, 92, 246, 0.55);
+
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.5),
+    0 0 35px rgba(124, 58, 237, 0.2);
 }
 
-.pen:hover {
-  border-color: rgba(193, 95, 57, 0.45);
-  box-shadow: 0 24px 48px rgba(58, 44, 30, 0.15);
-  transform: translateY(-5px);
+.container > div:hover::before {
+  transform: scale(1.5);
+  opacity: 0.55;
 }
 
-.book img {
-  grid-row: 1 / -1;
-  width: 170px;
-  height: 248px;
-  border-radius: 4px;
+
+/* ================================
+   BOOK IMAGE
+================================ */
+
+.container img {
+  width: 100%;
+  height: 300px;
+
+  display: block;
+
   object-fit: cover;
+
+  border-radius: 16px;
+
+  background: #181824;
+
   box-shadow:
-    9px 10px 0 #e1cfbb,
-    14px 18px 25px rgba(55, 43, 32, 0.18);
+    0 12px 30px rgba(0, 0, 0, 0.35);
+
   transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
-.pen img {
-  grid-row: 1 / -1;
-  width: 170px;
-  height: 248px;
-  border-radius: 4px;
-  background: #fff;
-  object-fit: contain;
+.container > div:hover img {
+  transform: scale(1.04);
+
   box-shadow:
-    9px 10px 0 #e1cfbb,
-    14px 18px 25px rgba(55, 43, 32, 0.18);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+    0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
-.book:hover img {
-  box-shadow:
-    11px 12px 0 #d5bda1,
-    18px 24px 32px rgba(55, 43, 32, 0.2);
-  transform: translateY(-5px) rotate(-1.5deg);
-}
 
-.pen:hover img {
-  box-shadow:
-    11px 12px 0 #d5bda1,
-    18px 24px 32px rgba(55, 43, 32, 0.2);
-  transform: translateY(-5px) rotate(-1.5deg);
-}
+/* ================================
+   BOOK NAME
+================================ */
 
-.book h1 {
-  align-self: end;
-  margin-bottom: 18px;
-  color: #173f3a;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
-  line-height: 1.05;
-}
+.container h1 {
+  margin-top: 22px;
 
-.pen h3 {
-  align-self: end;
-  margin-bottom: 12px;
-  color: #173f3a;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 1.6rem;
-  overflow-wrap: anywhere;
-}
-
-.pen h4 {
-  align-self: start;
-  color: #c15f39;
-  font-size: 1.15rem;
-}
-
-.book h2 {
-  margin-bottom: 10px;
-  color: #c15f39;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
+
+  line-height: 1.3;
+
+  color: #ffffff;
+
+  letter-spacing: -0.4px;
 }
 
-.book h3,
-.book h4 {
-  justify-self: start;
-  margin-bottom: 9px;
-  padding: 0 !important;
-  background: transparent !important;
-  font-size: 0.83rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
 
-.book h3 {
-  color: #756d63 !important;
-  text-align: left !important;
-}
+/* ================================
+   PRICE
+================================ */
 
-.book h4 {
-  color: #a16a22 !important;
-}
-
-.book button,
-.pen button {
-  justify-self: start;
+.container h2 {
   margin-top: 12px;
-  padding: 11px 19px;
-  border: 0;
-  border-radius: 5px;
-  color: #fffaf3;
-  background: #173f3a;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.82rem;
+
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  transition:
-    background 180ms ease,
-    transform 180ms ease;
+
+  color: #a78bfa;
 }
 
-.book button:hover,
-.pen button:hover {
-  background: #c15f39;
-  transform: translateY(-2px);
+
+/* ================================
+   QUANTITY
+================================ */
+
+.container h3 {
+  margin-top: 8px;
+
+  font-size: 0.9rem;
+  font-weight: 500;
+
+  color: #aaaabb;
 }
 
-.book button:focus-visible,
-.pen button:focus-visible {
-  outline: 3px solid rgba(216, 121, 75, 0.45);
-  outline-offset: 3px;
+
+/* ================================
+   RATING
+================================ */
+
+.container h4 {
+  display: inline-flex;
+
+  margin-top: 14px;
+  padding: 7px 12px;
+
+  border-radius: 30px;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  color: #facc15;
+
+  background: rgba(250, 204, 21, 0.1);
+
+  border: 1px solid rgba(250, 204, 21, 0.2);
 }
 
-@media (max-width: 900px) {
-  #root {
-    width: min(620px, calc(100% - 32px));
-    padding-top: 56px;
+
+/* ================================
+   CARD ENTRANCE ANIMATION
+================================ */
+
+.container > div {
+  animation: cardAppear 0.6s ease both;
+}
+
+.container > div:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.container > div:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.container > div:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.container > div:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 700px) {
+  .page-title {
+    padding-top: 35px;
+    font-size: 2.2rem;
   }
 
   .container {
+    width: 90%;
+    padding-top: 30px;
+
     grid-template-columns: 1fr;
   }
-}
 
-@media (max-width: 480px) {
-  #root {
-    width: calc(100% - 24px);
-    padding: 42px 0 64px;
-  }
-
-  #root > h1 {
-    margin-bottom: 38px;
-    font-size: clamp(3rem, 17vw, 4.5rem);
-  }
-
-  .book,
-  .pen {
-    grid-template-columns: 112px minmax(0, 1fr);
-    gap: 0 17px;
-    min-height: 252px;
-    padding: 17px;
-  }
-
-  .book img,
-  .pen img {
-    width: 112px;
-    height: 175px;
-  }
-
-  .book h1 {
-    margin-bottom: 12px;
-    font-size: 1.25rem;
-  }
-
-  .pen h3 {
-    font-size: 1.3rem;
-  }
-
-  .book h2 {
-    margin-bottom: 7px;
-    font-size: 1.05rem;
-  }
-
-  .book h3,
-  .book h4 {
-    margin-bottom: 5px;
-    font-size: 0.74rem;
-  }
-
-  .book button,
-  .pen button {
-    margin-top: 8px;
-    padding: 9px 13px;
-    font-size: 0.75rem;
+  .container img {
+    height: 350px;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 400px) {
+  .container {
+    width: 92%;
   }
+
+  .container > div {
+    padding: 16px;
+  }
+.container img {
+  width: 100%;
+  height: 300px;
+
+  display: block;
+  object-fit: cover;
+
+  border-radius: 16px;
+
+  background: transparent;
+
+  mix-blend-mode: multiply;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.container > div:hover img {
+  transform: scale(1.04);
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+  .page-title {
+    font-size: 1.9rem;
+  }
+}
+
+/* ================================
+   BUY NOW BUTTON
+================================ */
+
+.buy-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px 20px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #a855f7
+  );
+
+  color: white;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 8px 20px rgba(124, 58, 237, 0.25);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+
+/* Hover */
+
+.buy-btn:hover {
+  transform: translateY(-3px);
+
+  background: linear-gradient(
+    135deg,
+    #8b5cf6,
+    #c084fc
+  );
+
+  box-shadow:
+    0 12px 30px rgba(139, 92, 246, 0.45);
+}
+
+
+/* Click */
+
+.buy-btn:active {
+  transform: translateY(0) scale(0.97);
+
+  box-shadow:
+    0 5px 12px rgba(124, 58, 237, 0.25);
 }

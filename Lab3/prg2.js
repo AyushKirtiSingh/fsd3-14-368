@@ -1,9 +1,12 @@
 import http from "http";
 
-const server = http.createServer((req,res)=> {
-    res.end("<h1 style = color:blue;>Welcome to Server Side</h1>");
+const server = http.createServer((req,res)=>
+{
+    res.writeHead(201,{
+        'content-type':"text/html",
+    });
+    res.end("<h1>Welcome to Server");
 });
 
-server.listen(5000,()=>{
-    console.log("Server is running");
-});
+
+server.listen(3690, () => console.log("Server is running"));
